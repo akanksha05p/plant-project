@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Disease Information | Plant Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .disease-page {
+            width: 92%;
+            max-width: 1400px;
+            margin: 50px auto;
+        }
+
+        .disease-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .disease-header h1 {
+            color: #2e8b57;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .disease-header p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .search-disease {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .search-disease:focus {
+            outline: none;
+            border-color: #2e8b57;
+        }
+
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .disease-card {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.10);
+            transition: .3s;
+            border-top: 5px solid #2e8b57;
+        }
+
+        .disease-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.15);
+        }
+
+        .disease-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .disease-card h2 {
+            color: #2e8b57;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .plant-name {
+            display: inline-block;
+            background: #e7f7ed;
+            color: #2e8b57;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .disease-card h3 {
+            color: #333;
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 7px;
+        }
+
+        .disease-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .healthy-card {
+            border-top-color: #188038;
+        }
+
+        .healthy-card h2 {
+            color: #188038;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 40px;
+            background: #2e8b57;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+        }
+
+        .back-home:hover {
+            background: #1f6f46;
+        }
+
+        @media (max-width: 1000px) {
+
+            .disease-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .disease-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .disease-header h1 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================= -->
+<!-- NAVIGATION -->
+<!-- ============================= -->
+
+<nav>
+
+    <div class="logo">
+        🌿 Plant Disease Detection
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/history">History</a>
+        </li>
+
+        <li>
+            <a href="/diseases">Diseases</a>
+        </li>
+
+        <li>
+            <a href="/admin">Admin</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- ============================= -->
+<!-- DISEASE INFORMATION -->
+<!-- ============================= -->
+
+<section class="disease-page">
+
+
+    <div class="disease-header">
+
+        <h1>
+            🌿 Plant Disease Information
+        </h1>
+
+        <p>
+            Learn about supported plant diseases, symptoms,
+            treatment and prevention.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <input
+        type="text"
+        id="diseaseSearch"
+        class="search-disease"
+        placeholder="🔍 Search disease or plant..."
+        onkeyup="searchDiseases()"
+    >
+
+
+    <!-- ============================= -->
+    <!-- DISEASE CARDS -->
+    <!-- ============================= -->
+
+    <div
+        class="disease-grid"
+        id="diseaseGrid"
+    >
+
+
+        <!-- Pepper Bacterial Spot -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🌶️
+            </div>
+
+            <span class="plant-name">
+                Pepper
+            </span>
+
+            <h2>
+                Pepper Bacterial Spot
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Small dark spots may appear on leaves,
+                stems and fruits. Severe infection can
+                cause leaf drop.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove infected plant material and use
+                appropriate copper-based treatments.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Use disease-free seeds and avoid overhead
+                watering.
+            </p>
+
+        </div>
+
+
+        <!-- Pepper Healthy -->
+
+        <div class="disease-card healthy-card">
+
+            <div class="disease-icon">
+                🌱
+            </div>
+
+            <span class="plant-name">
+                Pepper
+            </span>
+
+            <h2>
+                Pepper Healthy
+            </h2>
+
+            <h3>
+                🔬 Condition
+            </h3>
+
+            <p>
+                The pepper leaf shows no major visible
+                disease symptoms.
+            </p>
+
+            <h3>
+                💊 Care
+            </h3>
+
+            <p>
+                Continue regular watering, adequate
+                sunlight and proper nutrition.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Monitor the plant regularly for changes
+                in leaf color or spots.
+            </p>
+
+        </div>
+
+
+        <!-- Potato Early Blight -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🥔
+            </div>
+
+            <span class="plant-name">
+                Potato
+            </span>
+
+            <h2>
+                Potato Early Blight
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Dark brown circular spots may develop
+                on older leaves.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove affected leaves and use a suitable
+                fungicide when necessary.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Maintain good plant nutrition and avoid
+                prolonged leaf wetness.
+            </p>
+
+        </div>
+
+
+        <!-- Potato Late Blight -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🥔
+            </div>
+
+            <span class="plant-name">
+                Potato
+            </span>
+
+            <h2>
+                Potato Late Blight
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Irregular dark lesions can appear on
+                leaves and stems.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove severely affected material and
+                follow appropriate fungicide guidance.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Improve air circulation and avoid excess
+                moisture around foliage.
+            </p>
+
+        </div>
+
+
+        <!-- Potato Healthy -->
+
+        <div class="disease-card healthy-card">
+
+            <div class="disease-icon">
+                🌱
+            </div>
+
+            <span class="plant-name">
+                Potato
+            </span>
+
+            <h2>
+                Potato Healthy
+            </h2>
+
+            <h3>
+                🔬 Condition
+            </h3>
+
+            <p>
+                The potato leaf appears healthy without
+                obvious disease symptoms.
+            </p>
+
+            <h3>
+                💊 Care
+            </h3>
+
+            <p>
+                Maintain balanced irrigation and provide
+                adequate nutrients.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Inspect plants regularly and remove
+                diseased material promptly.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Bacterial Spot -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🍅
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Bacterial Spot
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Small dark spots can occur on leaves,
+                stems and fruits.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove infected leaves and use suitable
+                copper-based treatments where appropriate.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Use clean seeds and avoid splashing water
+                onto leaves.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Early Blight -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🍅
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Early Blight
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Brown spots with concentric rings can
+                develop on older leaves.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove affected foliage and follow
+                recommended fungicide instructions.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Maintain good airflow and avoid wetting
+                foliage unnecessarily.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Late Blight -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🍅
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Late Blight
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Dark irregular lesions may spread rapidly
+                during cool and wet conditions.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove affected material and use appropriate
+                disease-control measures.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Reduce leaf moisture and provide good
+                air circulation.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Leaf Mold -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🍃
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Leaf Mold
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Yellow patches may appear on the upper
+                leaf surface with mold underneath.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Improve ventilation and reduce humidity.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Avoid excessive humidity and provide
+                adequate spacing between plants.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Septoria Leaf Spot -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🍅
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Septoria Leaf Spot
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Small circular spots with dark margins
+                may appear on leaves.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove infected leaves and use appropriate
+                fungicide guidance if needed.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Avoid overhead irrigation and remove
+                plant debris.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Spider Mites -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🕷️
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Spider Mites
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Fine webbing, yellowing and stippling may
+                appear on leaves.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Use suitable mite-control methods and
+                follow product instructions.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Monitor plants regularly and maintain
+                appropriate growing conditions.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Target Spot -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🎯
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Target Spot
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Circular brown lesions with target-like
+                patterns may develop on leaves.
+            </p>
+
+            <h3>
+                💊 Treatment
+            </h3>
+
+            <p>
+                Remove infected foliage and follow
+                appropriate fungicide guidance.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Maintain good airflow and avoid prolonged
+                leaf wetness.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Yellow Leaf Curl Virus -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🦠
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Yellow Leaf Curl Virus
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Leaves may curl upward, become yellow and
+                plant growth may be reduced.
+            </p>
+
+            <h3>
+                💊 Management
+            </h3>
+
+            <p>
+                Control insect vectors such as whiteflies
+                and remove severely affected plants.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Monitor for whiteflies and use healthy
+                planting material.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Mosaic Virus -->
+
+        <div class="disease-card">
+
+            <div class="disease-icon">
+                🦠
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Mosaic Virus
+            </h2>
+
+            <h3>
+                🔬 Symptoms
+            </h3>
+
+            <p>
+                Leaves may show mottled light and dark
+                green patterns with reduced growth.
+            </p>
+
+            <h3>
+                💊 Management
+            </h3>
+
+            <p>
+                Remove infected plants and disinfect
+                gardening tools.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Use healthy planting material and maintain
+                good sanitation.
+            </p>
+
+        </div>
+
+
+        <!-- Tomato Healthy -->
+
+        <div class="disease-card healthy-card">
+
+            <div class="disease-icon">
+                🌱
+            </div>
+
+            <span class="plant-name">
+                Tomato
+            </span>
+
+            <h2>
+                Tomato Healthy
+            </h2>
+
+            <h3>
+                🔬 Condition
+            </h3>
+
+            <p>
+                The tomato leaf appears healthy without
+                significant visible disease symptoms.
+            </p>
+
+            <h3>
+                💊 Care
+            </h3>
+
+            <p>
+                Maintain proper watering, sunlight,
+                nutrition and plant hygiene.
+            </p>
+
+            <h3>
+                🛡️ Prevention
+            </h3>
+
+            <p>
+                Inspect leaves regularly and respond early
+                to unusual symptoms.
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <a
+        href="/"
+        class="back-home"
+    >
+        ← Back to Home
+    </a>
+
+
+</section>
+
+
+<!-- ============================= -->
+<!-- SEARCH SCRIPT -->
+<!-- ============================= -->
+
+<script>
+
+function searchDiseases() {
+
+    let input =
+        document
+        .getElementById("diseaseSearch")
+        .value
+        .toLowerCase();
+
+    let cards =
+        document
+        .getElementById("diseaseGrid")
+        .getElementsByClassName("disease-card");
+
+
+    for (let i = 0; i < cards.length; i++) {
+
+        let text =
+            cards[i]
+            .innerText
+            .toLowerCase();
+
+        if (text.includes(input)) {
+
+            cards[i].style.display = "";
+
+        } else {
+
+            cards[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+
+<!-- ============================= -->
+<!-- FOOTER -->
+<!-- ============================= -->
+
+<footer>
+
+    © 2026 Plant Disease Detection System |
+    MCA Major Project
+
+</footer>
+
+
+</body>
+
+</html>

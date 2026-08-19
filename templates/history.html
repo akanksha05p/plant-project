@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History | Plant Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .history-container {
+            width: 94%;
+            max-width: 1400px;
+            margin: 50px auto;
+        }
+
+        .history-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .history-header h1 {
+            color: #2e8b57;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .history-header p {
+            color: #666;
+            font-size: 18px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.10);
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 14px 25px;
+        }
+
+        .table-card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.10);
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-table th {
+            background: #2e8b57;
+            color: white;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .history-table td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .history-table tr:hover {
+            background: #f1faf4;
+        }
+
+        .history-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .healthy-label {
+            color: #188038;
+            font-weight: bold;
+        }
+
+        .disease-label {
+            color: #d93025;
+            font-weight: bold;
+        }
+
+        .confidence {
+            font-weight: bold;
+            color: #2e8b57;
+        }
+
+        .no-data {
+            padding: 30px;
+            text-align: center;
+            color: #777;
+            font-size: 18px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            background: #2e8b57;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+        }
+
+        .back-button:hover {
+            background: #1f6f46;
+        }
+
+        @media (max-width: 600px) {
+
+            .history-header h1 {
+                font-size: 30px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================= -->
+<!-- NAVIGATION -->
+<!-- ============================= -->
+
+<nav>
+
+    <div class="logo">
+        🌿 Plant Disease Detection
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/">Home</a>
+        </li>
+
+        <li>
+            <a href="/history">History</a>
+        </li>
+
+        <li>
+            <a href="/diseases">Diseases</a>
+        </li>
+
+        <li>
+            <a href="/admin">Admin</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- ============================= -->
+<!-- HISTORY -->
+<!-- ============================= -->
+
+<section class="history-container">
+
+
+    <div class="history-header">
+
+        <h1>
+            📜 Prediction History
+        </h1>
+
+        <p>
+            View all previous plant disease predictions.
+        </p>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- SEARCH -->
+    <!-- ============================= -->
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search disease or image..."
+            onkeyup="searchHistory()"
+        >
+
+        <button
+            type="button"
+            onclick="clearSearch()"
+        >
+            Clear
+        </button>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- TABLE -->
+    <!-- ============================= -->
+
+    <div class="table-card">
+
+        <table
+            class="history-table"
+            id="historyTable"
+        >
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Image
+                    </th>
+
+                    <th>
+                        Disease
+                    </th>
+
+                    <th>
+                        Confidence
+                    </th>
+
+                    <th>
+                        Date
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% if rows %}
+
+                {% for row in rows %}
+
+                <tr>
+
+                    <!-- ID -->
+
+                    <td>
+                        {{ row[0] }}
+                    </td>
+
+
+                    <!-- IMAGE -->
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('uploaded_file', filename=row[1]) }}"
+                            target="_blank"
+                        >
+
+                            <img
+                                src="{{ url_for('uploaded_file', filename=row[1]) }}"
+                                class="history-image"
+                                alt="Plant Leaf"
+                            >
+
+                        </a>
+
+                    </td>
+
+
+                    <!-- DISEASE -->
+
+                    <td>
+
+                        {% if "Healthy" in row[2] %}
+
+                            <span class="healthy-label">
+                                🌱 {{ row[2] }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="disease-label">
+                                ⚠️ {{ row[2] }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- CONFIDENCE -->
+
+                    <td>
+
+                        <span class="confidence">
+                            {{ row[3] }}%
+                        </span>
+
+                    </td>
+
+
+                    <!-- DATE -->
+
+                    <td>
+                        {{ row[4] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td
+                        colspan="5"
+                        class="no-data"
+                    >
+                        📭 No prediction history available.
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <a
+        href="/"
+        class="back-button"
+    >
+        ← New Prediction
+    </a>
+
+
+</section>
+
+
+<!-- ============================= -->
+<!-- SEARCH SCRIPT -->
+<!-- ============================= -->
+
+<script>
+
+function searchHistory() {
+
+    let input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    let table =
+        document
+        .getElementById("historyTable");
+
+    let rows =
+        table
+        .getElementsByTagName("tr");
+
+
+    for (let i = 1; i < rows.length; i++) {
+
+        let text =
+            rows[i]
+            .innerText
+            .toLowerCase();
+
+        if (text.includes(input)) {
+
+            rows[i].style.display = "";
+
+        } else {
+
+            rows[i].style.display = "none";
+
+        }
+
+    }
+
+}
+
+
+function clearSearch() {
+
+    document
+        .getElementById("searchInput")
+        .value = "";
+
+    searchHistory();
+
+}
+
+</script>
+
+
+<!-- ============================= -->
+<!-- FOOTER -->
+<!-- ============================= -->
+
+<footer>
+
+    © 2026 Plant Disease Detection System |
+    MCA Major Project
+
+</footer>
+
+
+</body>
+
+</html>

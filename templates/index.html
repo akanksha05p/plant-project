@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🌿 Plant Disease Detection</div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/history">History</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+    <div class="left">
+
+        <h1>🌿 AI Powered Plant Disease Detection</h1>
+
+        <p>
+            Detect diseases in Pepper, Potato and Tomato leaves
+            using Artificial Intelligence and Deep Learning.
+        </p>
+
+        <div class="upload-box">
+
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+
+                <input type="file" name="file" required>
+
+                <br><br>
+
+                <button type="submit">
+                    🔍 Predict Disease
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <img src="{{ url_for('static', filename='plant.jpg') }}" alt="Plant">
+
+    </div>
+
+</section>
+
+<div class="features">
+
+    <div class="card">
+        🤖
+        <h3>AI Powered</h3>
+        <p>Uses Deep Learning to detect diseases.</p>
+    </div>
+
+    <div class="card">
+        🌿
+        <h3>15 Diseases</h3>
+        <p>Supports Pepper, Potato and Tomato.</p>
+    </div>
+
+    <div class="card">
+        ⚡
+        <h3>Fast Prediction</h3>
+        <p>Instant disease identification.</p>
+    </div>
+
+    <div class="card">
+        📊
+        <h3>90% Accuracy</h3>
+        <p>MobileNetV2 Transfer Learning.</p>
+    </div>
+
+</div>
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>15+</h2>
+        <p>Plant Diseases</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>90%+</h2>
+        <p>Model Accuracy</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>20K+</h2>
+        <p>Training Images</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>24/7</h2>
+        <p>AI Prediction</p>
+    </div>
+
+</section>
+<section class="how-it-works">
+
+    <h2>How It Works</h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="icon">📤</div>
+            <h3>Step 1</h3>
+            <p>Upload a clear image of the plant leaf.</p>
+        </div>
+
+        <div class="step">
+            <div class="icon">🤖</div>
+            <h3>Step 2</h3>
+            <p>Our AI model analyzes the leaf image.</p>
+        </div>
+
+        <div class="step">
+            <div class="icon">📋</div>
+            <h3>Step 3</h3>
+            <p>View the disease prediction and confidence score.</p>
+        </div>
+
+        <div class="step">
+            <div class="icon">🌱</div>
+            <h3>Step 4</h3>
+            <p>Follow the recommended treatment or care tips.</p>
+        </div>
+
+    </div>
+
+</section>
+{% if prediction %}
+
+<div class="result">
+
+    <h2>Prediction Result</h2>
+
+    <img src="{{ url_for('uploaded_file', filename=image) }}">
+
+    <h2>{{ prediction }}</h2>
+
+    <h3>Confidence : {{ confidence }}%</h3>
+    <h3>Recommendation</h3>
+
+<p>{{ recommendation }}</p>
+
+    <progress value="{{ confidence }}" max="100"></progress>
+
+    <br><br>
+
+    {% if "Healthy" in prediction %}
+
+    <h3 style="color:green;">
+        ✅ Plant is Healthy
+    </h3>
+
+    {% else %}
+
+    <h3 style="color:red;">
+        ⚠ Disease Detected
+    </h3>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+
+<footer>
+
+© 2026 Plant Disease Detection System | MCA Major Project
+
+</footer>
+
+</body>
+</html>
